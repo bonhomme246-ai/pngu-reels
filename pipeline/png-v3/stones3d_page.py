@@ -31,7 +31,7 @@ const scene=new THREE.Scene();
   const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,PAL.skyTop);gr.addColorStop(0.5,PAL.skyMid);gr.addColorStop(0.75,PAL.skyHor);gr.addColorStop(1,PAL.skyHor);
   g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t;})();
 scene.fog=new THREE.Fog(new THREE.Color(PAL.fog),16,70);
-const cam=new THREE.PerspectiveCamera(32,W/H,0.1,200);
+const cam=new THREE.PerspectiveCamera(36,W/H,0.1,200);
 const hemi=new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky),new THREE.Color(PAL.hemiGnd),PAL.hemiI);scene.add(hemi);
 const sun=new THREE.DirectionalLight(new THREE.Color(PAL.sun),PAL.sunI);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
@@ -44,13 +44,13 @@ WORLD = r"""
 const SLOPE=0.30, TH=Math.atan(SLOPE);
 const gY=z=>-z*SLOPE;                       // ground height at world z (forward = -z is uphill)
 const holder=new THREE.Group();holder.rotation.x=TH;scene.add(holder);
-const slope=new THREE.Mesh(new THREE.PlaneGeometry(60,190),new THREE.MeshStandardMaterial({color:new THREE.Color(PAL.ground),roughness:1}));
+const slope=new THREE.Mesh(new THREE.PlaneGeometry(60,190),new THREE.MeshStandardMaterial({color:new THREE.Color('#CC8E66'),roughness:1}));
 slope.rotation.x=-Math.PI/2;slope.position.set(0,0,-60);slope.receiveShadow=true;holder.add(slope);
-const pathM=new THREE.Mesh(new THREE.PlaneGeometry(2.4,190),new THREE.MeshStandardMaterial({color:new THREE.Color(PAL.path),roughness:1}));
+const pathM=new THREE.Mesh(new THREE.PlaneGeometry(2.4,190),new THREE.MeshStandardMaterial({color:new THREE.Color('#EBD0A6'),roughness:1}));
 pathM.rotation.x=-Math.PI/2;pathM.position.set(0,0.012,-60);pathM.receiveShadow=true;holder.add(pathM);
 // level plateau beyond the crest
 const CREST=-46;
-const plateau=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:new THREE.Color(PAL.ground),roughness:1}));
+const plateau=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:new THREE.Color('#CC8E66'),roughness:1}));
 plateau.rotation.x=-Math.PI/2;plateau.position.set(0,gY(CREST)-0.02,CREST-150);plateau.receiveShadow=true;scene.add(plateau);
 // far hills
 const hillMat=new THREE.MeshStandardMaterial({color:new THREE.Color(PAL.hill),roughness:1});
@@ -65,8 +65,8 @@ const glow=(function(){const c=document.createElement('canvas');c.width=c.height
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));sp.scale.set(60,60,1);scene.add(sp);return sp;})();
 // rocks and dry tufts along the slope
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
-const rockM=new THREE.MeshStandardMaterial({color:new THREE.Color('#a98e72'),roughness:1});
-const tuftM=new THREE.MeshStandardMaterial({color:new THREE.Color('#b99a74'),roughness:1});
+const rockM=new THREE.MeshStandardMaterial({color:new THREE.Color('#946348'),roughness:1});
+const tuftM=new THREE.MeshStandardMaterial({color:new THREE.Color('#a5744f'),roughness:1});
 for(let i=0;i<70;i++){const z=14-rnd()*62,x=(rnd()<0.5?-1:1)*(1.8+rnd()*9);
   const m=new THREE.Mesh(new THREE.DodecahedronGeometry(0.12+rnd()*0.4,0),rockM);m.position.set(x,gY(z)+0.08,z);m.rotation.set(rnd()*3,rnd()*3,0);m.castShadow=true;m.receiveShadow=true;scene.add(m);}
 for(let i=0;i<90;i++){const z=14-rnd()*62,x=(rnd()-0.5)*20;
@@ -144,7 +144,7 @@ function setT(t){
   const reliefU=sm((t-(s(6).a+0.9))/0.7);
   // poses
   const hyC=0.72-0.03*tiredU+bob;
-  const carry={hy:hyC,la:-0.30-0.18*tiredU,hL:[-0.24,hyC+0.5,-0.2],hR:[0.24,hyC+0.5,-0.2],fL:foot(gL,-1),fR:foot(gR,1),hd:2+3*tiredU,ed:2*tiredU,hz:-0.07};
+  const carry={hy:hyC,la:-0.30-0.18*tiredU,hL:[-0.22,hyC+0.38,-0.16],hR:[0.22,hyC+0.38,-0.16],fL:foot(gL,-1),fR:foot(gR,1),hd:2+3*tiredU,ed:2*tiredU,hz:-0.07};
   const halt={hy:0.56,la:-0.78,hL:[-0.17,0.44,-0.3],hR:[0.17,0.44,-0.3],fL:[-0.16,0.05+0.0,-0.02],fR:[0.16,0.05-SLOPE*(-0.2),-0.2],hd:7,ed:5,hz:-0.12};
   const reach={hy:0.62,la:-0.5,hL:[-0.26,0.95,0.45],hR:[0.26,0.95,0.45],fL:[-0.16,0.05,-0.02],fR:[0.16,0.05+SLOPE*0.2,-0.2],hd:5,ed:3,hz:-0.08};
   const hyF=0.76+bob;
@@ -187,13 +187,18 @@ function setT(t){
   });
   // lights and camera
   sun.position.set(-4.5,y0+6,wz+5); sun.target.position.set(0,y0,wz);
+  const arcU=sm((t-(s(8).a+0.2))/(s(10).a-s(8).a+0.2));
   const sunU=sm((t-s(8).a)/(s(10).b-s(8).a));
-  const sunY=lerp(gY(CREST)-1.2,gY(CREST)+6,sunU), sunZ=-100+wz;
-  sunDisc.position.set(-3,sunY,sunZ);sunDisc.scale.setScalar(7+sunU*3);glow.position.set(-3,sunY,sunZ+1);glow.scale.setScalar(60+sunU*30);
-  const ang=-0.35, rad=5.9;
   const heavy=tiredU*(1-reliefU);
-  cam.position.set(Math.cos(ang)*rad,y0+1.35+0.1*heavy,wz+Math.sin(ang)*rad);
-  cam.lookAt(0,y0+0.85-0.1*heavy,wz-0.5);
+  const ang=lerp(-0.35,1.35,arcU), rad=lerp(5.9,5.5,arcU);
+  const camY=y0+lerp(1.35+0.1*heavy,1.3,arcU);
+  cam.position.set(Math.cos(ang)*rad,camY,wz+Math.sin(ang)*rad);
+  // sun rises over the crest: its elevation is measured against the crest line seen from the camera
+  const crestAng=Math.atan((gY(CREST)-camY)/Math.max(8,(cam.position.z-CREST)));
+  const elev=crestAng+lerp(-0.07,0.075,sunU), sunZ=wz-100, sunY=camY+100*Math.tan(elev);
+  sunDisc.position.set(-6,sunY,sunZ);sunDisc.scale.setScalar(4.6+sunU*1.2);glow.position.set(-6,sunY,sunZ+1);glow.scale.setScalar(50+sunU*25);
+  const tilt=sm((arcU-0.6)/0.4);
+  cam.lookAt(lerp(0,-0.5,tilt),lerp(y0+0.85-0.1*heavy,camY+0.75,tilt),lerp(wz-0.5,wz-12,tilt));
   dust.forEach(m=>{const u=m.userData;m.position.set(u.x+Math.sin(t*0.4+u.ph)*0.3,y0+((u.y+t*u.s)%5)+0.2,wz+u.z)});
   // counter
   const lbl=document.getElementById('yr'); const nShown=Math.min(12,Math.round((nStones-2)*1.0)+(t>=s(2).a?1:0));

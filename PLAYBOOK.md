@@ -1,0 +1,56 @@
+# Playbook: weekly Instagram loop for @projectnevergiveup
+
+Owner: Mohit (founder, Project Never Give Up). Read this first in any session that makes or posts a Reel.
+
+## Hard rules
+- Post only to the Instagram account **Never Give Up** (username `projectnevergiveup`, Instagram account id `17841404702324103`). The same login can also see G.M. Goel Steel Impex, The Fashionergy and Ritu Goel. Never post to those.
+- Mohit approves the story ideas each week. Do not render or schedule a story he has not approved.
+- Plain British English in messages to Mohit, no em dashes, no jargon.
+- Every Reel ends with the line "Never give up on you." (a different longer closing line before it is fine). No copyrighted music: the audio is the Kokoro voice plus a quiet generated drone.
+- Instagram Stories sharing and the AI label cannot be automated: remind Mohit at post time. Turn on the AI label (synthetic voice).
+- This repository is public. Nothing private goes in it.
+
+## Cadence
+3 Reels a week, Mon, Wed, Fri at 9:00 PM IST. Sunday morning: audit last week and propose next week's three ideas.
+
+## Sunday kickoff (scheduled task)
+1. Read last week's results.
+   - Preferred: Metricool connector. Brand id `8640416`. Reel metrics: IGRE02 (date and time), IGRE06 (url), IGRE11 (reach), IGRE23 (views), IGRE12 (saves), IGRE21 (shares), IGRE24 (average watch time), IGRE27 (retention), IGRE30 (skip rate), IGRE10 (likes), IGRE07 (comments). Account level: IGEV01 (followers), IGEV43 (followers gained), IGEV44 (followers lost). Use `getAnalyticsDataByMetrics` with `from`/`to` in ISO 8601 with +05:30.
+   - Fallback: Zapier raw Graph API read (see Posting). It only returns followers_count, like_count, comments_count, permalink, timestamp. Reach, saves, shares and watch time return error #10 there. If Metricool returns empty rows, ask Mohit for his Insights screenshots.
+2. Judge each Reel by: skip rate (lower is better), retention, shares and saves, followers gained. Say plainly what to repeat, change or drop.
+3. Propose 3 story ideas for the coming Mon, Wed and Fri. Each: working title, the metaphor in two lines, the closing line, and why it fits what worked. Backlog of ideas not yet made is at the end of this file.
+4. Send the report and ideas to Mohit with SendUserMessage and wait for his approval (he replies in the session).
+5. Log the numbers in the project doc `claude/instagram-weekly-log.md` (read it, add this week's row, write the full file back).
+
+## After approval: build, upload, schedule
+1. Add this repository to the session with `add_repo` (owner `bonhomme246-ai`, repo `pngu-reels`, access push), clone it, run `./setup.sh` (installs fonts and Three.js, Kokoro voice, Playwright Chromium; about 3 minutes).
+2. Make a story: copy `pipeline/png-v3/lantern.py` (script and narration plan) and `lantern3d_page.py` (3D scene) to new names, or `stones.py` and `stones3d_page.py` for a daylight story. Each story has: a script list `S` (text, highlighted words, speed, pause), a 3D scene, a timeline function `setT(t)`, and a pose set for the character. The character rig is shared (imported from `ww3d_page.py`).
+3. Commands (from `/home/claude/png-v3`): `python3 <story>.py plan` (makes the narration and timings), `python3 <story>.py test <seconds...>` (test frames in `/tmp/<story>/test`), `python3 <story>.py full <out.mp4>` (renders; about 0.35 to 0.55 seconds a frame, so 7 to 10 minutes). If the render finished but the audio mix failed, add `reuse` as the last argument to skip re-rendering.
+4. Check the frames across every scene (and the length and loudness: about -16 LUFS) before delivering. Text must not collide with the picture; the character must stay in frame.
+5. Save the Reel to `reels/<date>_<slug>/` as `reel.mp4`, `cover.jpg` (a frame where the full text is typed), `caption.txt` (caption, hashtags, post details). Commit and push to `main`.
+6. Send Mohit the video, cover and caption (SendUserFile) and say when it will post.
+7. Schedule a one-off task for the slot (see below).
+
+## Posting (Zapier)
+- Zapier app "Instagram for Business", connection id `026f972c-798c-81a2-a006-99100049c7a9`.
+- Publish: `execute_zapier_write_action`, selected_api `InstagramBusinessCLIAPI`, action `publish_video`, tool_name `instagram_for_business_publish_video`, params `instagramPageId` = `17841404702324103`, `video` = the raw GitHub address `https://raw.githubusercontent.com/bonhomme246-ai/pngu-reels/main/reels/<date>_<slug>/reel.mp4`, `caption` = the caption text. Instagram has been tested and accepts this address.
+- Read recent posts: `execute_zapier_read_action`, action `_zap_raw_request`, tool_name `instagram_for_business_make_api_get_request`, params `method` GET, `fail_on_errors` "false", `url` `https://graph.facebook.com/v21.0/17841404702324103/media`, `querystring` `fields=id,timestamp,media_product_type,permalink,like_count,comments_count&limit=5`. Followers: same action, url `https://graph.facebook.com/v21.0/17841404702324103`, `fields=username,followers_count,media_count`.
+- Always run a duplicate guard (a Reel in the last 6 hours means do not post) and post once only.
+
+## Scheduling the post
+Use `create_trigger` with `run_once_at` in IST, for example `2026-12-09T21:00:00[Asia/Calcutta]`. Copy the prompt of an earlier "Post ... Reel" task (they are in the scheduled tasks list) and change the video address and caption. Notify Mohit by push.
+
+## Visual identity
+Paper and terracotta palette: background `#F4EDE0`, text `#2A211A`, accent `#B5532A`, muted `#6B5B4B`, terracotta `#CC8E66`, sun `#F28A2E`. Fonts: Fraunces Bold (headlines, italic for highlighted words), Lato (small text). One recurring character: a round-headed figure with an amber scarf. Stories are faceless animated metaphors, 30 to 45 seconds, with a counter in the corner that ties to the metaphor (YEAR, STEP, STONES).
+
+## Reels made so far
+- 2026-12-07 The Wrong Wall (changing direction is not giving up). Posted Mon 7 Dec, 9 PM IST.
+- 2026-12-09 The Lantern (you only need the next step). Scheduled Wed 9 Dec.
+- 2026-12-11 The Stones (strong does not mean carrying everything). Scheduled Fri 11 Dec.
+
+## Idea backlog (not yet made)
+- The Compass (you can lose the way and still keep going).
+- The Seed (progress under the ground cannot be seen).
+- The Bridge (you do not have to cross it alone).
+- The Rope (the last inch of a knot).
+- The Marathon wall (the second half feels slower than it is).
