@@ -18,7 +18,8 @@ Owner: Mohit (founder, Project Never Give Up). Read this first in any session th
    - Preferred: Metricool connector. Brand id `8640416`. Reel metrics: IGRE02 (date and time), IGRE06 (url), IGRE11 (reach), IGRE23 (views), IGRE12 (saves), IGRE21 (shares), IGRE24 (average watch time), IGRE27 (retention), IGRE30 (skip rate), IGRE10 (likes), IGRE07 (comments). Account level: IGEV01 (followers), IGEV43 (followers gained), IGEV44 (followers lost). Use `getAnalyticsDataByMetrics` with `from`/`to` in ISO 8601 with +05:30.
    - Fallback: Zapier raw Graph API read (see Posting). It only returns followers_count, like_count, comments_count, permalink, timestamp. Reach, saves, shares and watch time return error #10 there. If Metricool returns empty rows, ask Mohit for his Insights screenshots.
 2. Judge each Reel by: skip rate (lower is better), retention, shares and saves, followers gained. Say plainly what to repeat, change or drop.
-3. Propose 3 story ideas for the coming Mon, Wed and Fri. Each: working title, the metaphor in two lines, the closing line, and why it fits what worked. Backlog of ideas not yet made is at the end of this file.
+3. Propose 4 ideas for the coming week: 3 story ideas for Mon, Wed and Fri, plus 1 Risha story (see "Risha story" below) for a fourth slot, default Sunday 9:00 PM IST (propose a different day if the data suggests one). Each: working title, the metaphor in two lines, the closing line, and why it fits what worked. Backlog of ideas not yet made is at the end of this file.
+3b. Pacing check. Mohit felt the first three story Reels (Wrong Wall, Lantern, Stones) were a bit slow in voice and picture. Do not change pacing until their results are in. Then compare skip rate, average watch time and retention. If skip rate is above 70% or average watch time is under about 5 s, propose the faster format below for the next ones and say so in the report. If the numbers are good, keep the pace and tell Mohit his feel and the data disagree.
 4. Send the report and ideas to Mohit with SendUserMessage and wait for his approval (he replies in the session).
 5. Log the numbers in the project doc `claude/instagram-weekly-log.md` (read it, add this week's row, write the full file back).
 
@@ -48,7 +49,23 @@ Paper and terracotta palette: background `#F4EDE0`, text `#2A211A`, accent `#B55
 - 2026-12-09 The Lantern (you only need the next step). Scheduled Wed 9 Dec.
 - 2026-12-11 The Stones (strong does not mean carrying everything). Scheduled Fri 11 Dec.
 
+## Risha story (one a week, in addition to the three Reels)
+- Same format as every story Reel: faceless, round-headed character with the amber scarf, ends "Never give up on you."
+- The story comes first. Example: the character sits alone at 2 AM by a lit window and someone just listens. Risha appears only in the last few seconds, as a place to start talking, never as an advert and never as a therapist.
+- Keep Risha out of the opening seconds. The pitch lives in the caption ("If tonight is a heavy one, Risha is free to talk to. Link in bio.") and a pinned comment, not the voiceover.
+- Risha is an AI friend who listens first. Free to try. Not a therapist. Never promise treatment or outcomes.
+- Track it separately in the weekly log: reach, skip rate, profile visits and Risha clicks if available.
+
+## Faster format (use only after Mohit has seen results of the first three)
+- Length 20 to 26 seconds, down from 34 to 41.
+- Hook in the first 2 seconds: the first line is the tension, not the setup.
+- Narration faster: Kokoro speed about 1.15 to 1.2 and shorter pauses between lines (about 0.25 s, down from about 0.5 s).
+- 6 to 8 scenes, not 10. Cut the lines that only restate.
+- A visual change at least every 2 to 3 seconds (camera move, pose change or new element).
+- Keep the closing line and keep the AI label.
+
 ## Idea backlog (not yet made)
+- The Window at 2 AM (Risha story: someone just listens, a place to start talking).
 - The Compass (you can lose the way and still keep going).
 - The Seed (progress under the ground cannot be seen).
 - The Bridge (you do not have to cross it alone).
