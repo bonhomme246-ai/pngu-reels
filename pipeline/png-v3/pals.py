@@ -1,0 +1,6 @@
+PALS={
+ "dusk":{},
+ "teal":dict(bg='#0E1A24',skyTop='#0b141c',skyMid='#15283a',skyHor='#b0703a',fog='#15283a',brickBase='#17232d',brickRGB=[44,62,80],cap='#42586b',ground='#101b25',plain='#1d2f3f',tree='#0a1117',tuft='#34495a',ladder='#d9c9a3',figure='#f7f3ea',scarf='#f2b94b',text='#F4F1EA',accent='#F2B94B',mu='#A9BAC6',hemiSky='#dce9ff',hemiGnd='#101b25',sun='#ffd9a0',sunI=2.6,hemiI=0.9,rim='#7fb2ff',rimI=0.8,dust='#a9bac6'),
+ "plum":dict(bg='#1B1626',skyTop='#161120',skyMid='#2a2040',skyHor='#c4577a',fog='#2a2040',brickBase='#1c1628',brickRGB=[70,58,98],cap='#54486f',ground='#120e1a',plain='#2b2240',tree='#0e0a14',tuft='#3f3558',ladder='#e0cdbb',figure='#fff4ea',scarf='#ff8a5b',text='#FBF3EE',accent='#FF8A5B',mu='#B9AAC9',hemiSky='#f1e0ff',hemiGnd='#120e1a',sun='#ffc7a8',sunI=2.5,hemiI=0.95,rim='#ff9ec0',rimI=0.7,dust='#c9b9d9'),
+ "paper":dict(bg='#F4EDE0',skyTop='#F4EDE0',skyMid='#EBD9BE',skyHor='#E5A877',fog='#EBD9BE',brickBase='#8a3d1f',brickRGB=[181,86,46],cap='#8c3f20',ground='#D9C7A8',plain='#DDC8A6',tree='#3a2a20',tuft='#b99a74',ladder='#5b3d2b',figure='#27384c',scarf='#F6C26B',eye='#F4EDE0',text='#2A211A',accent='#B5532A',mu='#6B5B4B',hill='#D58D5E',path='#EFD3A4',sunDisc='#F28A2E',hemiSky='#fff6e6',hemiGnd='#b89a78',sun='#fff0d0',sunI=2.6,hemiI=1.35,rim='#ffd9a0',rimI=0.4,dust='#8a6a4a',exposure=1.0),
+}
