@@ -6,7 +6,7 @@ Owner: Mohit (founder, Project Never Give Up). Read this first in any session th
 - Post only to the Instagram account **Never Give Up** (username `projectnevergiveup`, Instagram account id `17841404702324103`). The same login can also see G.M. Goel Steel Impex, The Fashionergy and Ritu Goel. Never post to those.
 - Mohit approves the story ideas each week. Do not render or schedule a story he has not approved.
 - Plain British English in messages to Mohit, no em dashes, no jargon.
-- Every Reel ends with the line "Never give up on you." (a different longer closing line before it is fine). No copyrighted music: the audio is the Kokoro voice plus a quiet generated drone.
+- Every Reel ends with the line "Never give up." (Mohit, 13 Dec 2026; it replaced "Never give up on you."). A short closing line before it is fine. No copyrighted music: the audio is the Kokoro voice plus a quiet generated drone.
 - Instagram Stories sharing and the AI label cannot be automated: remind Mohit at post time. Turn on the AI label (synthetic voice).
 - This repository is public. Nothing private goes in it.
 
@@ -25,7 +25,7 @@ Owner: Mohit (founder, Project Never Give Up). Read this first in any session th
 
 ## After approval: build, upload, schedule
 1. Add this repository to the session with `add_repo` (owner `bonhomme246-ai`, repo `pngu-reels`, access push), clone it, run `./setup.sh` (installs fonts and Three.js, Kokoro voice, Playwright Chromium; about 3 minutes).
-2. Make a story: copy `pipeline/png-v3/lantern.py` (script and narration plan) and `lantern3d_page.py` (3D scene) to new names, or `stones.py` and `stones3d_page.py` for a daylight story. Each story has: a script list `S` (text, highlighted words, speed, pause), a 3D scene, a timeline function `setT(t)`, and a pose set for the character. The character rig is shared (imported from `ww3d_page.py`).
+2. Faster-format stories (from 14 Dec 2026) use `kit3d.py` (shared renderer, lights, poses, typewriter text, counter, and `makeFig` so a scene can hold several figures) and `story2.py` (narration plan and render). Copy one of `car.py`, `highlight.py`, `reunion.py`, `typingstory.py`: each defines a script list `S` and a scene with `setT(t)`. Commands (from `/home/claude/png-v3`): `python3 story2.py <story> plan`, `python3 story2.py <story> test <seconds...>`, `python3 story2.py <story> full <out.mp4> [reuse]`. Never name a story file after a Python module (for example `typing.py` breaks imports). Older 30 to 45 s stories: copy `pipeline/png-v3/lantern.py` (script and narration plan) and `lantern3d_page.py` (3D scene) to new names, or `stones.py` and `stones3d_page.py` for a daylight story. Each story has: a script list `S` (text, highlighted words, speed, pause), a 3D scene, a timeline function `setT(t)`, and a pose set for the character. The character rig is shared (imported from `ww3d_page.py`).
 3. Commands (from `/home/claude/png-v3`): `python3 <story>.py plan` (makes the narration and timings), `python3 <story>.py test <seconds...>` (test frames in `/tmp/<story>/test`), `python3 <story>.py full <out.mp4>` (renders; about 0.35 to 0.55 seconds a frame, so 7 to 10 minutes). If the render finished but the audio mix failed, add `reuse` as the last argument to skip re-rendering.
 4. Check the frames across every scene (and the length and loudness: about -16 LUFS) before delivering. Text must not collide with the picture; the character must stay in frame.
 5. Save the Reel to `reels/<date>_<slug>/` as `reel.mp4`, `cover.jpg` (a frame where the full text is typed), `caption.txt` (caption, hashtags, post details). Commit and push to `main`.
@@ -47,7 +47,12 @@ Paper and terracotta palette: background `#F4EDE0`, text `#2A211A`, accent `#B55
 ## Reels made so far
 - 2026-12-07 The Wrong Wall (changing direction is not giving up). Posted Mon 7 Dec, 9 PM IST.
 - 2026-12-09 The Lantern (you only need the next step). Scheduled Wed 9 Dec.
-- 2026-12-11 The Stones (strong does not mean carrying everything). Scheduled Fri 11 Dec.
+- 2026-12-11 The Stones (strong does not mean carrying everything). Posted Fri 11 Dec.
+- Week 1 results: Wrong Wall best (57% skip, 7.1 s watch); Lantern 72%; Stones 86%. So the faster format is now the default.
+- 2026-12-14 The Car Outside the House (losing a job is not losing you). Faster format, 22 s.
+- 2026-12-16 The Highlight Reel (comparing your worst day to their best photo). 23 s.
+- 2026-12-18 So, What Are You Doing Now? (starting over is still a plan). 21 s.
+- 2026-12-20 Typing... (Risha story: say it first). 21 s.
 
 ## Risha story (one a week, in addition to the three Reels)
 - Same format as every story Reel: faceless, round-headed character with the amber scarf, ends "Never give up on you."
@@ -56,7 +61,12 @@ Paper and terracotta palette: background `#F4EDE0`, text `#2A211A`, accent `#B55
 - Risha is an AI friend who listens first. Free to try. Not a therapist. Never promise treatment or outcomes.
 - Track it separately in the weekly log: reach, skip rate, profile visits and Risha clicks if available.
 
-## Faster format (use only after Mohit has seen results of the first three)
+## Angle (agreed with Mohit 13 Dec 2026): "The part nobody posts"
+- One real, unglamorous moment people anywhere have lived (no exams, races or one country), with a twist that changes how you see it.
+- The first line is the hook: the moment itself, said in under 2 seconds.
+- Mohit rejected classic motivation metaphors as generic (seeds, marathons, doors, kites, lanterns). Do not propose them.
+
+## Faster format (default from 14 Dec 2026)
 - Length 20 to 26 seconds, down from 34 to 41.
 - Hook in the first 2 seconds: the first line is the tension, not the setup.
 - Narration faster: Kokoro speed about 1.15 to 1.2 and shorter pauses between lines (about 0.25 s, down from about 0.5 s).
@@ -65,9 +75,5 @@ Paper and terracotta palette: background `#F4EDE0`, text `#2A211A`, accent `#B55
 - Keep the closing line and keep the AI label.
 
 ## Idea backlog (not yet made)
-- The Window at 2 AM (Risha story: someone just listens, a place to start talking).
-- The Compass (you can lose the way and still keep going).
-- The Seed (progress under the ground cannot be seen).
-- The Bridge (you do not have to cross it alone).
-- The Rope (the last inch of a knot).
-- The Marathon wall (the second half feels slower than it is).
+- Old metaphor ideas (Compass, Seed, Bridge, Marathon wall, Window at 2 AM) were judged too generic by Mohit on 13 Dec. Do not reuse. The Rope is dropped (rope imagery can read badly to someone in a dark place).
+- New ideas should follow the "part nobody posts" angle above.
