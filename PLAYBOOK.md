@@ -57,7 +57,10 @@ Paper and terracotta palette: background `#F4EDE0`, text `#2A211A`, accent `#B55
 ## Risha story (one a week, in addition to the three Reels)
 - Same format as every story Reel: faceless, round-headed character with the amber scarf, ends "Never give up on you."
 - The story comes first. Example: the character sits alone at 2 AM by a lit window and someone just listens. Risha appears only in the last few seconds, as a place to start talking, never as an advert and never as a therapist.
-- Keep Risha out of the opening seconds. The pitch lives in the caption ("If tonight is a heavy one, Risha is free to talk to. Link in bio.") and a pinned comment, not the voiceover.
+- Keep Risha out of the opening seconds.
+- From the week of 21 Dec 2026 (Mohit, 13 Dec): the Reel itself must give a reason to talk to Risha, not only the caption. After the story and before "Never give up.", add one short line said in the voice AND shown on screen, tied to the story, saying why Risha helps (for example: "Not ready to say it to a friend yet? Risha listens first, any time, without judging."). Show the name Risha and "Link in bio" on screen. Keep it calm and honest: no hard sell, no "download now", no promises of results.
+- Also keep the caption pitch ("If tonight is a heavy one, Risha is free to talk to. Link in bio.") and the pinned comment.
+- The first Risha Reel (Typing..., 20 Dec) has only a small on-screen line; it stays as it is.
 - Risha is an AI friend who listens first. Free to try. Not a therapist. Never promise treatment or outcomes.
 - Track it separately in the weekly log: reach, skip rate, profile visits and Risha clicks if available.
 
