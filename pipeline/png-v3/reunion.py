@@ -97,7 +97,7 @@ function setT(t){
   else if(id===2){const u=sm((t-s(2).a)/(s(2).b-s(2).a));const a=lerp(-2.6,-2.3,u);P=V3(Math.sin(a)*5.4,lerp(3.0,2.8,u),Math.cos(a)*5.4+0.3);L=V3(0,1.25,0.3);}
   else if(id===3){const A=[-0.5,0.55,-0.25,0.7,-0.65,0.3,-0.1,0.5][k3];const lu=(t-s(3).a)-k3*(d3/8);const dr=1.75+0.12*lu;
     P=V3(me.x+Math.sin(A+Math.PI)*dr,1.55,me.z+Math.cos(A+Math.PI)*dr);L=V3(me.x,1.4,me.z);}
-  else if(id===4||id===5){const u=sm((t-s(4).a)/(s(5).b-s(4).a));P=V3(lerp(0.2,0.08,u),lerp(1.8,1.72,u),lerp(-1.6,-1.0,u));L=V3(0,1.5,R);}
+  else if(id===4||id===5){const u=sm((t-s(4).a)/(s(5).b-s(4).a));P=V3(lerp(0.5,0.3,u),lerp(1.75,1.7,u),lerp(-0.6,-0.15,u));L=V3(0,1.5,R);}
   else if(id===6){const u=sm((t-s(6).a)/(s(6).b-s(6).a));P=V3(lerp(0.75,0.95,u),1.65,lerp(3.0,3.3,u));L=V3(0,1.25,lerp(-0.4,-0.2,u));}
   else {const u=sm((t-s(7).a)/(tEnd-s(7).a));P=V3(lerp(0.95,2.4,u),lerp(1.65,4.6,u),lerp(3.3,4.2,u));L=V3(0,lerp(1.25,0.6,u),lerp(-0.2,0.1,u));}
   cam.position.copy(P);cam.lookAt(L);
